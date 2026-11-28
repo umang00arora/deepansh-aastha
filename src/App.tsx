@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { useRef } from "react";
+import { Volume2, VolumeX } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDown,
@@ -36,7 +38,14 @@ const nav = [
   ["Gallery", "gallery"],
 ];
 
-function Opening({ onOpen }: { onOpen: () => void }) {
+
+function Opening({
+  onOpen,
+  onStartMusic,
+}: {
+  onOpen: () => void;
+  onStartMusic: () => void;
+}) {
   const [isOpening, setIsOpening] = useState(false);
   useEffect(() => {
     if (!isOpening) return;
@@ -52,6 +61,8 @@ function Opening({ onOpen }: { onOpen: () => void }) {
           : { opacity: 1 }
       }
     >
+       
+     
       <div className="opening-grain" />
       <CornerOrnament className="opening-corner top-left" />
       <CornerOrnament className="opening-corner bottom-right" />
@@ -108,7 +119,10 @@ function Opening({ onOpen }: { onOpen: () => void }) {
           className="wax-seal"  
           style={{ x: "-50%", y: "-50%" }}
           onClick={() => {
-            if (!isOpening) setIsOpening(true);
+            if (!isOpening) {
+              onStartMusic();
+              setIsOpening(true);
+            }
           }}
           disabled={isOpening}
           aria-label="Open wedding invitation"
@@ -123,7 +137,10 @@ function Opening({ onOpen }: { onOpen: () => void }) {
       <motion.button
         type="button"
         className="open-button"
-        onClick={() => setIsOpening(true)}
+        onClick={() => {
+          onStartMusic()
+          setIsOpening(true)
+        }}
         disabled={isOpening}
         animate={isOpening ? { opacity: 0, y: 15 } : { opacity: 1, y: 0 }}
         aria-label="Open wedding invitation"
@@ -150,6 +167,59 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("home");
   const [showTop, setShowTop] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+
+  useEffect(() => {
+  const audio = new Audio("/audio/wedding-music.mp3");
+  audio.loop = true;
+  audio.preload = "auto";
+  audioRef.current = audio;
+
+  const handleVisibilityChange = () => {
+    if (document.hidden) {
+      audio.pause();
+      setIsMusicPlaying(false);
+    }
+  };
+
+  document.addEventListener(
+    "visibilitychange",
+    handleVisibilityChange
+  );
+
+  return () => {
+    document.removeEventListener(
+      "visibilitychange",
+      handleVisibilityChange
+    );
+
+    audio.pause();
+    audioRef.current = null;
+  };
+}, []);
+  async function startWeddingMusic() {
+    if (!audioRef.current) return;
+
+    try {
+      await audioRef.current.play();
+      setIsMusicPlaying(true);
+    } catch (error) {
+      console.log("Music playback was blocked:", error);
+      setIsMusicPlaying(false);
+    }
+  }
+
+  async function toggleWeddingMusic() {
+    if (!audioRef.current) return;
+
+    if (audioRef.current.paused) {
+      await startWeddingMusic();
+    } else {
+      audioRef.current.pause();
+      setIsMusicPlaying(false);
+    }
+  }
 
   useEffect(() => {
     const onScroll = () => {
@@ -245,8 +315,13 @@ function App() {
     URL.revokeObjectURL(a.href);
   }
 
-  if (!entered) return <Opening onOpen={() => setEntered(true)} />;
-
+  if (!entered)
+  return (
+    <Opening
+      onOpen={() => setEntered(true)}
+      onStartMusic={startWeddingMusic}
+    />
+  );
   return (
     <motion.div
       className="site-shell"
@@ -506,7 +581,7 @@ function App() {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <p className="eyebrow">NINE MOMENTS · THREE DAYS</p>
+            <p className="eyebrow">TEN MOMENTS · THREE DAYS</p>
             <h2>
               Let the <em>celebrations</em> begin
             </h2>
@@ -606,7 +681,7 @@ function App() {
               <h3>{wedding.venue}</h3>
               <p>{wedding.city}</p>
               <a
-                className="button button-gold"
+                className="button button-gold directions-button"
                 href={wedding.mapUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -699,6 +774,13 @@ function App() {
           </motion.button>
         )}
       </AnimatePresence>
+    <button
+  className="music-toggle"
+  onClick={toggleWeddingMusic}
+  aria-label={isMusicPlaying ? "Pause music" : "Play music"}
+>
+  {isMusicPlaying ? <Volume2 size={21} /> : <VolumeX size={21} />}
+</button>
     </motion.div>
   );
 }
