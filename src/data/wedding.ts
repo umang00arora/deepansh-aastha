@@ -72,8 +72,8 @@ export const ceremonies: Ceremony[] = [
     mood: "marigold", symbol: "✿"
   },
   {
-  id: "phoolo-ki-haldi",
-  name: "Phoolo Ki Haldi",
+  id: "phoolo-wali-haldi",
+  name: "Phoolo Wali Haldi",
   date: "Sunday, 17 January 2027",
   time: "11:00 AM",
   start: "2027-01-17T11:00:00+05:30",
