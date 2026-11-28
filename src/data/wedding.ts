@@ -108,7 +108,7 @@ export const ceremonies: Ceremony[] = [
   symbol: "✧"
 },
   {
-    id: "ghudchadi", name: "Ghudchadi", date: "Monday, 18 January 2027", time: "11:00 PM",
+    id: "ghudchadi", name: "Ghudchadi", date: "Monday, 18 January 2027", time: "11:00 AM",
     start: "2027-01-18T11:00:00+05:30",
     description: "The groom's grand traditional procession as the wedding celebrations reach their most exciting moment.",
     mood: "saffron", symbol: "✧"
