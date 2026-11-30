@@ -393,16 +393,90 @@ function App() {
               TOGETHER WITH HIS FAMILY
             </motion.p>
             <motion.div
-              className="hero-names"
-              initial={{ opacity: 0, y: 32 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45, duration: 1.1 }}
-            >
-              <span>{wedding.groom.name}</span>
-              <i>&</i>
-              <span>{wedding.bride.name}</span>
-            </motion.div>
-            <motion.div
+  className="hero-names"
+  initial="hidden"
+  animate="visible"
+  variants={{
+    hidden: { opacity: 1 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.14,
+        delayChildren: 0.8,
+      },
+    },
+  }}
+>
+  <span className="hero-name-word">
+    {Array.from(wedding.groom.name).map((letter, i) => (
+      <motion.span
+        className="hero-name-letter"
+        key={`groom-${i}`}
+        variants={{
+          hidden: {
+            opacity: 0,
+            y: 45,
+            rotateX: -60,
+            filter: "blur(8px)",
+          },
+          visible: {
+            opacity: 1,
+            y: 0,
+            rotateX: 0,
+            filter: "blur(0px)",
+          },
+        }}
+        transition={{
+          duration: 1.3,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+      >
+        {letter === " " ? "\u00A0" : letter}
+      </motion.span>
+    ))}
+  </span>
+
+  <motion.i
+    className="hero-name-ampersand"
+    initial={{ opacity: 0, scale: 0.3, rotate: -35 }}
+    animate={{ opacity: 1, scale: 1, rotate: 0 }}
+    transition={{
+      delay: 3.0,
+      duration: 1.5,
+      ease: "easeOut",
+    }}
+  >
+    &
+  </motion.i>
+
+  <span className="hero-name-word">
+    {Array.from(wedding.bride.name).map((letter, i) => (
+      <motion.span
+        className="hero-name-letter"
+        key={`bride-${i}`}
+        initial={{
+          opacity: 0,
+          y: 45,
+          rotateX: -60,
+          filter: "blur(8px)",
+        }}
+        animate={{
+          opacity: 1,
+          y: 0,
+          rotateX: 0,
+          filter: "blur(0px)",
+        }}
+        transition={{
+          delay: 3.8 + i * 0.14,
+          duration: 1.3,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+      >
+        {letter === " " ? "\u00A0" : letter}
+      </motion.span>
+    ))}
+  </span>
+</motion.div><motion.div
               className="parents-line"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -590,10 +664,39 @@ function App() {
               celebrate with you.
             </p>
           </motion.div>
-          <div className="events-list">
-            {ceremonies.map((c, i) => (
+          <div
+  className="events-list"
+  onScroll={(e) => {
+    const container = e.currentTarget;
+    const cards = Array.from(
+      container.querySelectorAll<HTMLElement>(".event-card")
+    );
+
+    const containerCenter =
+      container.getBoundingClientRect().left +
+      container.clientWidth / 2;
+
+    let closestCard: HTMLElement | null = null;
+    let closestDistance = Infinity;
+
+    cards.forEach((card) => {
+      const rect = card.getBoundingClientRect();
+      const cardCenter = rect.left + rect.width / 2;
+      const distance = Math.abs(cardCenter - containerCenter);
+
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestCard = card;
+      }
+    });
+
+    cards.forEach((card) => {
+      card.classList.toggle("is-focused", card === closestCard);
+    });
+  }}
+>  {ceremonies.map((c, i) => (
               <motion.article
-                className={`event-card ${c.mood}`}
+                className={`event-card ${c.mood} ${i === 0 ? "is-focused" : ""}`}
                 key={c.id}
                 variants={reveal}
                 initial="hidden"
