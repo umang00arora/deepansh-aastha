@@ -1894,6 +1894,17 @@ a {
       opacity 0.4s ease;
   }
 
+  .events-list {
+  padding-left: 7vw;
+  padding-right: 22vw;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.events-list > .event-card {
+  flex-shrink: 0;
+}
+
   /* Focused card */
   .events-list .event-card.is-focused {
     scale: 1;
@@ -1964,4 +1975,44 @@ a {
   text-shadow: 0 0 18px rgba(216, 189, 131, 0.35);
   font-style: italic;
   will-change: transform, opacity;
+}
+
+.carousel-hint {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .carousel-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 auto 8px;
+    color: var(--gold-light);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+  }
+
+  .swipe-arrows {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    animation: swipeHint 1.5s ease-in-out infinite;
+  }
+
+  .swipe-arrows svg {
+    margin-left: -7px;
+  }
+
+  @keyframes swipeHint {
+    0%, 100% {
+      transform: translateX(0);
+      opacity: 0.65;
+    }
+    50% {
+      transform: translateX(9px);
+      opacity: 1;
+    }
+  }
 }

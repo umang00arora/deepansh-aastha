@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDown,
   ArrowUp,
+  ArrowRight,
   ArrowUpRight,
   CalendarDays,
   Check,
@@ -664,6 +665,14 @@ function App() {
               celebrate with you.
             </p>
           </motion.div>
+          <div className="carousel-hint">
+  <span>SWIPE TO EXPLORE</span>
+
+  <div className="swipe-arrows">
+    <ArrowRight size={17} />
+    <ArrowRight size={17} />
+  </div>
+</div>
           <div
   className="events-list"
   onScroll={(e) => {
@@ -699,7 +708,7 @@ function App() {
                 className={`event-card ${c.mood} ${i === 0 ? "is-focused" : ""}`}
                 key={c.id}
                 variants={reveal}
-                initial="hidden"
+                initial="visible"
                 whileInView="visible"
                 viewport={{ once: true, amount: 0.2 }}
               >
