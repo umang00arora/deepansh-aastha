@@ -748,6 +748,42 @@ function App() {
           </p>
         </section>
 
+        <section className="gallery-section section-pad" id="gallery">
+          <motion.div
+            className="section-kicker"
+            variants={reveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+          >
+            05 — LITTLE GLIMPSES
+          </motion.div>
+          <motion.div
+            className="section-heading"
+            variants={reveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+          >
+            <p className="eyebrow">A STORY STILL UNFOLDING</p>
+            <h2>
+              Moments to <em>remember</em>
+            </h2>
+            <p>A few frames from the beginning of forever.</p>
+          </motion.div>
+          <div className="gallery-grid">
+            <div className="gallery-tile tile-one">
+              <span>THE BEGINNING</span>
+            </div>
+            <div className="gallery-tile tile-two">
+              <span>TOGETHER</span>
+            </div>
+            <div className="gallery-tile tile-three">
+              <span>FOREVER, IN THE MAKING</span>
+            </div>
+          </div>
+        </section>
+
         <section className="venue-section section-pad" id="venue">
           <motion.div
             className="section-kicker"
@@ -807,41 +843,7 @@ function App() {
           </div>
         </section>
 
-        <section className="gallery-section section-pad" id="gallery">
-          <motion.div
-            className="section-kicker"
-            variants={reveal}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            05 — LITTLE GLIMPSES
-          </motion.div>
-          <motion.div
-            className="section-heading"
-            variants={reveal}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            <p className="eyebrow">A STORY STILL UNFOLDING</p>
-            <h2>
-              Moments to <em>remember</em>
-            </h2>
-            <p>A few frames from the beginning of forever.</p>
-          </motion.div>
-          <div className="gallery-grid">
-            <div className="gallery-tile tile-one">
-              <span>THE BEGINNING</span>
-            </div>
-            <div className="gallery-tile tile-two">
-              <span>TOGETHER</span>
-            </div>
-            <div className="gallery-tile tile-three">
-              <span>FOREVER, IN THE MAKING</span>
-            </div>
-          </div>
-        </section>
+        
       </main>
 
       <footer className="site-footer">
